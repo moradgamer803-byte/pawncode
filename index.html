@@ -250,6 +250,41 @@
       </div>
     </section>
 
+    <!-- JavaScript Engine & Scripting Runtime -->
+    <section class="section section-divider">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow">JavaScript 3D Engine &amp; JS Runtime</span>
+            <h2 style="margin-top: 14px;">Powered by Three.js, Rapier WASM &amp; live JS hooks.</h2>
+            <p class="lead">Pawn 3D runs a complete offline JavaScript WebGL2 engine (Three.js r187, three-bvh-csg, meshoptimizer, Rapier WASM) with Unity-style JS lifecycle scripts and a live JavaScript <code class="inline-code">eval</code> API over local MCP — so JavaScript and 3D game developers can inspect, script, and automate scenes directly.</p>
+            <div style="margin-top: 20px;">
+              <a class="btn btn-ghost" href="docs/#scripts">Explore JS Scripting Docs &rarr;</a>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <button class="copy-btn" type="button" data-copy="home-js-demo">Copy</button>
+            <pre id="home-js-demo">const vars = { speed: 3.0, reward: 10 };
+
+function onUpdate(self, api, dt) {
+  self.rotation.y += vars.speed * dt;
+}
+
+function onTouch(self, api, other) {
+  api.score.add(vars.reward);
+  api.burst(self.position, { color: "#ffa640", count: 14 });
+  api.sound("coin");
+  api.destroy(self);
+}
+
+// Drive the live Three.js + Rapier scene via JS eval / MCP:
+// p3d eval "Pawn3D.stats()"</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Core Principles -->
     <section class="section section-divider">
       <div class="container">
