@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloads — PawnCode (Pawn 3D &amp; PawnAI Android APKs)</title>
+  <meta name="description" content="Download official Android APKs for Pawn 3D (2.67 MB Three.js/Rapier game engine) and PawnAI (101.5 MB AI coding agent &amp; embedded Linux terminal).">
+  <meta name="theme-color" content="#090a0d">
+  <link rel="canonical" href="https://pawncode.pages.dev/downloads/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="ambient-top">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../" aria-label="PawnCode home">
+        <img src="../assets/favicon.svg" alt="" width="28" height="28">
+        <span>PawnCode</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Engine</a>
+        <a href="../demo/?home=0">Live Demo</a>
+        <a class="active" href="./">Downloads</a>
+        <a href="../docs/">Docs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" data-cfg="github_url" href="https://github.com/moradgamer803-byte/pawncode" rel="noopener">GitHub</a>
+        <a class="btn btn-3d btn-sm" href="../demo/?home=0">Launch 3D Demo</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../">Engine</a>
+      <a href="../demo/?home=0">Live 3D Demo</a>
+      <a class="active" href="./">Downloads</a>
+      <a href="../docs/">Docs</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-center">
+        <span class="eyebrow">Android Companion Apps · Direct APK Releases</span>
+        <h1 style="margin-top: 18px;">Run Pawn 3D &amp; PawnAI on Android.</h1>
+        <p class="lead">
+          Install the Android builds to unlock the local Kotlin MCP hub (<code class="inline-code">127.0.0.1:8787/mcp</code>), on-device file storage, and embedded Linux terminal for <strong>PawnAI</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="apps">
+      <div class="container">
+        <div class="grid-2">
+          <!-- Pawn 3D APK -->
+          <article class="app-card p3d-card" id="pawn3d">
+            <div>
+              <div class="app-card-top">
+                <div class="app-id">
+                  <div class="app-tile">
+                    <img src="../assets/pawn3d-icon.png" alt="Pawn 3D app icon" width="56" height="56">
+                  </div>
+                  <div>
+                    <h3>Pawn <span class="accent-3d">3D</span></h3>
+                    <div class="pkg">dev.zyvo.pawn3d · <span data-cfg="pawn3d_version">v0.4.0</span></div>
+                  </div>
+                </div>
+                <span class="tag tag-3d">Game Engine</span>
+              </div>
+
+              <p class="muted" style="margin: 18px 0 18px;">
+                Native Android WebView + Kotlin HubServer packaging the full Three.js WebGL2 + Rapier WASM engine into 2.67 MB. Includes Sketchfab import, binary <code class="inline-code">.p3d</code> scene saving, and local MCP control.
+              </p>
+
+              <div class="app-stats">
+                <div>
+                  <div class="stat-k">APK Size</div>
+                  <div class="stat-v" data-cfg="pawn3d_size">2.67 MB</div>
+                </div>
+                <div>
+                  <div class="stat-k">Requirement</div>
+                  <div class="stat-v">Android 8.0+</div>
+                </div>
+                <div>
+                  <div class="stat-k">MCP Hub</div>
+                  <div class="stat-v">:8787/mcp</div>
+                </div>
+              </div>
+
+              <ul class="check-list p3d" style="margin-top: 18px;">
+                <li>Landscape touch editor with Unity-style Inspector &amp; Hierarchy</li>
+                <li>Rapier WASM physics, raycasts, triggers, joints &amp; ray-cast vehicles</li>
+                <li>GLB, glTF, FBX, OBJ, STL, PLY import with automatic triangle budget</li>
+                <li>Direct control from PawnAI via local Streamable-HTTP MCP</li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-3d" data-cfg="pawn3d_apk" href="https://github.com/moradgamer803-byte/pawncode/releases/latest/download/Pawn3D.apk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+                <span>Download Pawn 3D (<span data-cfg="pawn3d_size">2.67 MB</span>)</span>
+              </a>
+              <a class="btn btn-ghost" href="../demo/?home=0">Try in Browser</a>
+            </div>
+          </article>
+
+          <!-- PawnAI APK -->
+          <article class="app-card ai-card" id="pawnai">
+            <div>
+              <div class="app-card-top">
+                <div class="app-id">
+                  <div class="app-tile">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                      <rect width="100" height="100" rx="22" fill="#0b0c10"/>
+                      <path d="M22,36A30,30 0 0,1 80,44" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M78,64A30,30 0 0,1 20,56" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M36,36H64L36,64H64" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>PawnAI</h3>
+                    <div class="pkg">dev.zyvo.code · <span data-cfg="pawnai_version">v0.2.0</span></div>
+                  </div>
+                </div>
+                <span class="tag tag-ai">AI Agent</span>
+              </div>
+
+              <p class="muted" style="margin: 18px 0 18px;">
+                Autonomous AI coding agent on Android with embedded ARM64 &amp; x86_64 Linux bootstrap, 13 built-in production skills, on-device ML Kit OCR, Shizuku/ADB bridge, and native MCP client.
+              </p>
+
+              <div class="app-stats">
+                <div>
+                  <div class="stat-k">APK Size</div>
+                  <div class="stat-v" data-cfg="pawnai_size">101.5 MB</div>
+                </div>
+                <div>
+                  <div class="stat-k">Skills</div>
+                  <div class="stat-v">13 Built-in</div>
+                </div>
+                <div>
+                  <div class="stat-k">Runtime</div>
+                  <div class="stat-v">Linux + MCP</div>
+                </div>
+              </div>
+
+              <ul class="check-list ai" style="margin-top: 18px;">
+                <li>Embedded Linux terminal (Python, git, shell, build tools)</li>
+                <li>13 skills: DOCX, PPTX, XLSX, PDF, Typst, GitHub, MCP Builder &amp; more</li>
+                <li>Drives Pawn 3D scenes &amp; games over <code class="inline-code">127.0.0.1:8787/mcp</code></li>
+                <li>On-device ML Kit OCR + English &amp; Banglish chat support</li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-ai" data-cfg="pawnai_apk" href="https://github.com/moradgamer803-byte/pawncode/releases/latest/download/PawnAI.apk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+                <span>Download PawnAI (<span data-cfg="pawnai_size">101.5 MB</span>)</span>
+              </a>
+              <a class="btn btn-ghost" href="../docs/#mcp">MCP Setup</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Install notes -->
+        <div class="card" style="margin-top: 24px;">
+          <h3>Installation Notes (Android 8.0+)</h3>
+          <ul class="check-list" style="margin-top: 12px;">
+            <li>Tap the downloaded APK and grant <em>Install unknown apps</em> when Android asks.</li>
+            <li>Allow file storage access on first launch so both apps share <code class="inline-code">/sdcard/Download/PawnAI/</code>.</li>
+            <li>Open Pawn 3D, then connect PawnAI's MCP connector to <code class="inline-code" data-cfg="mcp_endpoint">http://127.0.0.1:8787/mcp</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">&copy; 2026 PawnCode · Pawn 3D JS Engine &amp; Android Companion Apps</div>
+      <div class="footer-links">
+        <a href="../">Engine</a>
+        <a href="../demo/?home=0">Live Demo</a>
+        <a href="../docs/">Docs</a>
+        <a data-cfg="github_url" href="https://github.com/moradgamer803-byte/pawncode" rel="noopener">GitHub</a>
+        <a data-cfg="releases_url" href="https://github.com/moradgamer803-byte/pawncode/releases/latest" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

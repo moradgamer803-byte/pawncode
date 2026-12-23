@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HTML_FILES = [
     ROOT / "index.html",
+    ROOT / "downloads" / "index.html",
     ROOT / "pawnai" / "index.html",
     ROOT / "pawn3d" / "index.html",
     ROOT / "docs" / "index.html",

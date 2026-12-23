@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#16191d">
+<meta name="color-scheme" content="dark">
+<title>Pawn 3D — Live JavaScript 3D Engine Demo</title>
+<meta name="description" content="Interactive live WebGL2 demo of Pawn 3D — a Three.js r187, three-bvh-csg, and Rapier WASM JavaScript 3D game engine and scripting runtime.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="app.css">
+<style>
+  #pc-demo-bar {
+    position: fixed;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(12, 14, 18, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    font: 500 12px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #d4d8e0;
+  }
+  #pc-demo-bar a {
+    color: #ffa640;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  #pc-demo-bar a:hover {
+    text-decoration: underline;
+  }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get("home") !== "0") {
+    location.replace(location.pathname + "?home=0" + location.hash);
+  }
+</script>
+</head>
+<body>
+<div id="pc-demo-bar">
+  <a href="../">&larr; PawnCode</a>
+  <span>&middot;</span>
+  <a href="../docs/">JS Docs</a>
+  <span>&middot;</span>
+  <a href="../downloads/">Android APKs</a>
+</div>
+<div id="app">
+  <canvas id="view"></canvas>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

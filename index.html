@@ -3,269 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PawnCode — PawnAI &amp; Pawn 3D Game Engine for Android</title>
-  <meta name="description" content="Build apps, scripts, and playable 3D games directly on Android. PawnAI is a pocket AI coding &amp; Linux agent; Pawn 3D is a 2.67 MB 3D modelling and game engine driven by hand or MCP.">
+  <title>Pawn 3D (PawnCode) — JavaScript 3D Game Engine &amp; Scripting Runtime</title>
+  <meta name="description" content="Pawn 3D is a lightweight JavaScript 3D game engine and WebGL2 scripting runtime built on Three.js r187, three-bvh-csg, meshoptimizer, and Rapier WASM with Unity-style JS hooks and live browser demo.">
   <meta name="theme-color" content="#090a0d">
   <link rel="canonical" href="https://pawncode.pages.dev/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pawncode.pages.dev/">
-  <meta property="og:title" content="PawnCode — PawnAI &amp; Pawn 3D for Android">
-  <meta property="og:description" content="Code, run Linux tools, and build playable 3D games right on your Android phone — by hand or with AI.">
+  <meta property="og:title" content="Pawn 3D (PawnCode) — JavaScript 3D Game Engine &amp; Scripting Runtime">
+  <meta property="og:description" content="Try Pawn 3D live in the browser — Three.js r187, three-bvh-csg, Rapier WASM 3D physics, Unity-style JS lifecycle hooks, and MCP scripting runtime.">
   <meta property="og:image" content="https://pawncode.pages.dev/assets/pawn3d-icon.png">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="assets/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "PawnAI",
-        "operatingSystem": "Android 8.0+",
-        "applicationCategory": "DeveloperApplication",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Autonomous AI coding agent and embedded Linux terminal for Android with 13 built-in skills and local MCP control."
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Pawn 3D",
-        "operatingSystem": "Android 8.0+",
-        "applicationCategory": "DeveloperApplication",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "2.67 MB touch-first 3D modelling and Rapier physics game engine for Android powered by Three.js and driven by hand or PawnAI via local MCP."
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Pawn 3D JavaScript Game Engine",
+    "operatingSystem": "Web, Android 8.0+",
+    "applicationCategory": "DeveloperApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Lightweight Three.js r187, three-bvh-csg, and Rapier WASM 3D game engine and JavaScript scripting runtime with live browser demo and local MCP bridge."
   }
   </script>
 </head>
-<body class="ambient-top">
+<body class="ambient-top theme-3d">
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand" href="./" aria-label="PawnCode home">
-        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <img src="assets/pawn3d-icon.png" alt="" width="28" height="28">
         <span>PawnCode</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a class="active" href="./">Overview</a>
-        <a href="pawnai/">PawnAI</a>
-        <a href="pawn3d/">Pawn 3D</a>
-        <a href="docs/">Docs</a>
+        <a class="active" href="./">Engine</a>
+        <a href="demo/?home=0">Live Demo</a>
+        <a href="downloads/">Downloads</a>
+        <a href="docs/">JS Docs</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-ghost btn-sm" data-cfg="github_url" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps" rel="noopener">GitHub</a>
-        <a class="btn btn-primary btn-sm" href="#apps">Download</a>
+        <a class="btn btn-ghost btn-sm" data-cfg="github_url" href="https://github.com/moradgamer803-byte/pawncode" rel="noopener">GitHub</a>
+        <a class="btn btn-3d btn-sm" href="demo/?home=0">Launch 3D Demo</a>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-menu" id="mobile-menu">
-      <a class="active" href="./">Overview</a>
-      <a href="pawnai/">PawnAI</a>
-      <a href="pawn3d/">Pawn 3D</a>
-      <a href="docs/">Docs &amp; MCP Guide</a>
-      <a data-cfg="github_url" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps" rel="noopener">GitHub Releases</a>
+      <a class="active" href="./">Engine</a>
+      <a href="demo/?home=0">Live 3D Demo</a>
+      <a href="downloads/">Downloads (Android APKs)</a>
+      <a href="docs/">JS Docs &amp; CLI</a>
+      <a data-cfg="github_url" href="https://github.com/moradgamer803-byte/pawncode" rel="noopener">GitHub</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero (JavaScript 3D Engine Focus) -->
     <section class="hero">
-      <div class="container hero-center">
-        <span class="eyebrow">
-          <span class="dot dot-ai"></span>
-          <span>PawnAI + Pawn 3D · Android Studio in Your Pocket</span>
-        </span>
-
-        <h1 style="margin-top: 22px;">Code, ship, and build 3D games right on Android.</h1>
-
-        <p class="lead">
-          Two lightweight native apps engineered to work as one. <strong>PawnAI</strong> brings an autonomous AI coding agent and embedded Linux terminal to your phone. <strong>Pawn 3D</strong> turns your phone into a real-time 3D modeller and Rapier physics game engine — controllable by touch or directly by PawnAI over local MCP.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-ai" data-cfg="pawnai_apk" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps/releases/latest/download/PawnAI.apk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
-            <span>Download PawnAI (<span data-cfg="pawnai_size">101.5 MB</span>)</span>
-          </a>
-          <a class="btn btn-3d" data-cfg="pawn3d_apk" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps/releases/latest/download/Pawn3D.apk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
-            <span>Download Pawn 3D (<span data-cfg="pawn3d_size">2.67 MB</span>)</span>
-          </a>
-          <a class="btn btn-ghost" href="docs/">Read Setup &amp; MCP Docs</a>
-        </div>
-
-        <div class="hero-meta">
-          <span><strong>Android 8.0+</strong> (ARM64 &amp; x86_64)</span>
-          <span><strong>Zero cloud build</strong> — 100% static, instant load</span>
-          <span><strong>Local MCP</strong> — <code class="inline-code">127.0.0.1:8787/mcp</code></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Two Apps Side by Side -->
-    <section class="section section-tight" id="apps">
-      <div class="container">
-        <div class="grid-2">
-          <!-- PawnAI Card -->
-          <article class="app-card ai-card">
-            <div>
-              <div class="app-card-top">
-                <div class="app-id">
-                  <div class="app-tile">
-                    <svg viewBox="0 0 100 100" aria-hidden="true">
-                      <rect width="100" height="100" rx="22" fill="#0b0c10"/>
-                      <path d="M22,36A30,30 0 0,1 80,44" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M78,64A30,30 0 0,1 20,56" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M36,36H64L36,64H64" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h3>PawnAI</h3>
-                    <div class="pkg">dev.zyvo.code · <span data-cfg="pawnai_version">v0.2.0</span></div>
-                  </div>
-                </div>
-                <span class="tag tag-ai">AI Agent</span>
-              </div>
-
-              <p class="muted" style="margin: 18px 0 18px;">
-                Full coding agent on Android with an embedded Linux environment, 13 built-in production skills, on-device OCR, and direct MCP tool control. Understands both English and Banglish naturally.
-              </p>
-
-              <div class="app-stats">
-                <div>
-                  <div class="stat-k">APK Size</div>
-                  <div class="stat-v" data-cfg="pawnai_size">101.5 MB</div>
-                </div>
-                <div>
-                  <div class="stat-k">Built-in Skills</div>
-                  <div class="stat-v">13 Skills</div>
-                </div>
-                <div>
-                  <div class="stat-k">Runtime</div>
-                  <div class="stat-v">Linux + MCP</div>
-                </div>
-              </div>
-
-              <ul class="check-list ai" style="margin-top: 18px;">
-                <li>Embedded ARM64 &amp; x86_64 Linux bootstrap with shell access</li>
-                <li>13 skills: DOCX, PPTX, XLSX, PDF, Typst, GitHub, MCP Builder &amp; more</li>
-                <li>Connects directly to Pawn 3D over local Streamable-HTTP MCP</li>
-                <li>On-device ML Kit OCR and Shizuku / ADB automation bridge</li>
-              </ul>
-            </div>
-
-            <div class="card-actions">
-              <a class="btn btn-ai" data-cfg="pawnai_apk" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps/releases/latest/download/PawnAI.apk">Download APK</a>
-              <a class="btn btn-ghost" href="pawnai/">Explore PawnAI &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Pawn 3D Card -->
-          <article class="app-card p3d-card">
-            <div>
-              <div class="app-card-top">
-                <div class="app-id">
-                  <div class="app-tile">
-                    <img src="assets/pawn3d-icon.png" alt="Pawn 3D app icon" width="56" height="56">
-                  </div>
-                  <div>
-                    <h3>Pawn <span class="accent-3d">3D</span></h3>
-                    <div class="pkg">dev.zyvo.pawn3d · <span data-cfg="pawn3d_version">v0.4.0</span></div>
-                  </div>
-                </div>
-                <span class="tag tag-3d">Game Engine</span>
-              </div>
-
-              <p class="muted" style="margin: 18px 0 18px;">
-                Touch-first 3D modeller and playable game engine in under 3 MB. Sculpt with parametric models, booleans, and imported GLB/FBX meshes — then hit Play with Rapier physics, JS hooks, HUD, and skeletal animations.
-              </p>
-
-              <div class="app-stats">
-                <div>
-                  <div class="stat-k">APK Size</div>
-                  <div class="stat-v" data-cfg="pawn3d_size">2.67 MB</div>
-                </div>
-                <div>
-                  <div class="stat-k">Physics</div>
-                  <div class="stat-v">Rapier WASM</div>
-                </div>
-                <div>
-                  <div class="stat-k">Formats</div>
-                  <div class="stat-v">GLB · FBX · STL</div>
-                </div>
-              </div>
-
-              <ul class="check-list p3d" style="margin-top: 18px;">
-                <li>Unity-style Inspector, Hierarchy, Script Variables &amp; Canvas HUD</li>
-                <li>19 parametric models, 16 procedural textures &amp; in-app Sketchfab import</li>
-                <li>Play mode with raycasts, triggers, joints, vehicles &amp; JS lifecycle hooks</li>
-                <li>Built-in local hub (<code class="inline-code">127.0.0.1:8787</code>) for AI-driven game creation</li>
-              </ul>
-            </div>
-
-            <div class="card-actions">
-              <a class="btn btn-3d" data-cfg="pawn3d_apk" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps/releases/latest/download/Pawn3D.apk">Download APK</a>
-              <a class="btn btn-ghost" href="pawn3d/">Explore Pawn 3D &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Better Together Workflow -->
-    <section class="section section-divider">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Unified Workflow</span>
-          <h2 style="margin-top: 14px;">Build by hand. Or let PawnAI build the whole game.</h2>
-          <p>Both apps speak over a zero-latency localhost bridge. Model characters by touch, let PawnAI script physics and HUDs, and play-test without leaving your phone.</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="step-card">
-            <span class="step-num">01 · CONNECT</span>
-            <h3>One local MCP endpoint</h3>
-            <p>Open Pawn 3D and point PawnAI's MCP connector to <code class="inline-code" data-cfg="mcp_endpoint">http://127.0.0.1:8787/mcp</code>. No cloud relay, no account required.</p>
-          </div>
-
-          <div class="step-card">
-            <span class="step-num">02 · CREATE</span>
-            <h3>Describe the scene or game</h3>
-            <p>PawnAI spawns parametric buildings, vehicles, lights, materials, Rapier rigid bodies, JS scripts, and HUD widgets through structured tool calls.</p>
-          </div>
-
-          <div class="step-card">
-            <span class="step-num">03 · PLAY &amp; EXPORT</span>
-            <h3>Play-test, render, ship</h3>
-            <p>Hit Play to test with touch joystick &amp; jump controls, capture PNG renders, save <code class="inline-code">.p3d</code> projects, or export clean <code class="inline-code">GLB</code> / <code class="inline-code">STL</code> files.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- JavaScript Engine & Scripting Runtime -->
-    <section class="section section-divider">
       <div class="container">
         <div class="split">
           <div>
-            <span class="eyebrow">JavaScript 3D Engine &amp; JS Runtime</span>
-            <h2 style="margin-top: 14px;">Powered by Three.js, Rapier WASM &amp; live JS hooks.</h2>
-            <p class="lead">Pawn 3D runs a complete offline JavaScript WebGL2 engine (Three.js r187, three-bvh-csg, meshoptimizer, Rapier WASM) with Unity-style JS lifecycle scripts and a live JavaScript <code class="inline-code">eval</code> API over local MCP — so JavaScript and 3D game developers can inspect, script, and automate scenes directly.</p>
-            <div style="margin-top: 20px;">
-              <a class="btn btn-ghost" href="docs/#scripts">Explore JS Scripting Docs &rarr;</a>
+            <span class="eyebrow">
+              <span class="dot dot-3d"></span>
+              <span>Pawn 3D JS Engine · Three.js r187 · Rapier WASM · WebGL2</span>
+            </span>
+
+            <h1 style="margin-top: 18px;">A pocket <span class="accent-3d">JavaScript 3D</span> game engine &amp; scripting runtime.</h1>
+
+            <p class="lead">
+              <strong>Pawn 3D</strong> combines <strong>Three.js r187</strong>, <strong>three-bvh-csg</strong> booleans, <strong>meshoptimizer</strong>, and <strong>Rapier 3D WASM</strong> physics with a Unity-style JavaScript scripting API (<code class="inline-code">onStart</code>, <code class="inline-code">onUpdate</code>, <code class="inline-code">onTouch</code>, <code class="inline-code">onTrigger</code>, <code class="inline-code">onTap</code>) and a live JS <code class="inline-code">eval</code>/MCP runtime. Try the live WebGL2 engine right in your browser, or run it natively on Android.
+            </p>
+
+            <div class="hero-actions" style="justify-content: flex-start;">
+              <a class="btn btn-3d" href="demo/?home=0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Launch Live 3D Engine Demo</span>
+              </a>
+              <a class="btn btn-ghost" href="docs/">JS Scripting Docs</a>
+              <a class="btn btn-ghost" href="downloads/">Android APKs</a>
+            </div>
+
+            <div class="hero-meta" style="justify-content: flex-start;">
+              <span><strong>2.67 MB</strong> Android APK</span>
+              <span><strong>5.6 MB</strong> self-contained JS WebGL2 bundle</span>
+              <span><strong>83+</strong> JS engine commands</span>
+            </div>
+          </div>
+
+          <!-- Interactive Live Preview Card -->
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img class="phone-shot"
+                     src="assets/shots/runner-play.webp"
+                     alt="Pawn 3D JavaScript Game Engine — Endless Runner running live"
+                     width="440" height="978"
+                     data-lightbox="assets/shots/runner-play.webp"
+                     data-caption="Endless Runner scripted with JS lifecycle hooks, Rapier WASM physics, and Canvas HUD inside Pawn 3D.">
+              </div>
+            </div>
+            <div class="phone-caption">Tap screenshot to inspect &middot; <a href="demo/?home=0" style="color: var(--p3d); text-decoration: underline;">Try live in your browser &rarr;</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JavaScript Engine Architecture & Scripting API -->
+    <section class="section section-divider" id="js-runtime">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow">JavaScript Scripting API</span>
+            <h2 style="margin-top: 14px;">Unity-style JS lifecycle hooks &amp; live <code class="inline-code">eval</code>.</h2>
+            <p class="lead">Every object in your scene runs standard JavaScript with declarative <code class="inline-code">const vars</code> exposed directly in the Inspector. Drive scenes from the browser console, the <code class="inline-code">p3d</code> CLI, or PawnAI over local Streamable-HTTP MCP (<code class="inline-code">127.0.0.1:8787/mcp</code>).</p>
+
+            <div class="skill-pills" style="margin-top: 18px;">
+              <span class="tag tag-3d">Three.js r187</span>
+              <span class="tag tag-3d">Rapier 3D WASM</span>
+              <span class="tag">three-bvh-csg</span>
+              <span class="tag">meshoptimizer</span>
+              <span class="tag">GLTFLoader / FBXLoader</span>
+              <span class="tag">WebGL2 PBR</span>
+              <span class="tag">Streamable-HTTP MCP</span>
+            </div>
+
+            <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-3d btn-sm" href="demo/?home=0">Open Live JS Sandbox &rarr;</a>
+              <a class="btn btn-ghost btn-sm" href="docs/#scripts">Full API Reference</a>
             </div>
           </div>
 
           <div class="code-block">
             <button class="copy-btn" type="button" data-copy="home-js-demo">Copy</button>
             <pre id="home-js-demo">const vars = { speed: 3.0, reward: 10 };
+
+function onStart(self, api) {
+  self.rotation.set(0, 0, 0);
+}
 
 function onUpdate(self, api, dt) {
   self.rotation.y += vars.speed * dt;
@@ -278,73 +155,170 @@ function onTouch(self, api, other) {
   api.destroy(self);
 }
 
-// Drive the live Three.js + Rapier scene via JS eval / MCP:
+// Live JS eval over CLI or local MCP (127.0.0.1:8787/mcp):
 // p3d eval "Pawn3D.stats()"</pre>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Core Principles -->
+    <!-- Real Screenshot Gallery + Lightbox -->
+    <section class="section section-divider" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Engine Showcase</span>
+          <h2 style="margin-top: 14px;">Editor, Inspector, Physics &amp; Live Play Mode.</h2>
+          <p>Tap any real capture to inspect full size — or launch the live WebGL2 engine demo directly in Chrome.</p>
+        </div>
+
+        <div class="gallery">
+          <figure class="shot-card" style="margin: 0;"
+                  data-lightbox="assets/shots/home-cards.webp"
+                  data-caption="Project Home — Manage .p3d projects with thumbnails and binary mesh storage.">
+            <img src="assets/shots/home-cards.webp" alt="Pawn 3D project home screen" loading="lazy" width="440" height="760">
+            <figcaption class="shot-meta">
+              <strong>Project Home</strong>
+              <span>.p3d scene projects</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;"
+                  data-lightbox="assets/shots/inspector-town.webp"
+                  data-caption="Unity-style Inspector — Live X/Y/Z transforms, parametric geometry, and PBR materials.">
+            <img src="assets/shots/inspector-town.webp" alt="Pawn 3D Unity-style Inspector" loading="lazy" width="440" height="978">
+            <figcaption class="shot-meta">
+              <strong>Unity Inspector</strong>
+              <span>Live scene editing</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;"
+                  data-lightbox="assets/shots/anim-inspector.webp"
+                  data-caption="Skeletal Animations — Three.js AnimationMixer clips for rigged GLB/FBX characters.">
+            <img src="assets/shots/anim-inspector.webp" alt="Pawn 3D skeletal animation inspector" loading="lazy" width="440" height="760">
+            <figcaption class="shot-meta">
+              <strong>Animations</strong>
+              <span>GLB / FBX clips</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;"
+                  data-lightbox="assets/shots/car-drive.webp"
+                  data-caption="Ray-Cast Vehicle Physics — Rapier WASM drivable car with HUD speedometer and touch controls.">
+            <img src="assets/shots/car-drive.webp" alt="Pawn 3D vehicle physics game" loading="lazy" width="440" height="760">
+            <figcaption class="shot-meta">
+              <strong>Vehicle Physics</strong>
+              <span>Ray-cast car &amp; HUD</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;"
+                  data-lightbox="assets/shots/runner-play.webp"
+                  data-caption="Endless Runner — Procedural pools, obstacles, coins, double-jump, and JS game state.">
+            <img src="assets/shots/runner-play.webp" alt="Pawn 3D Endless Runner gameplay" loading="lazy" width="440" height="978">
+            <figcaption class="shot-meta">
+              <strong>Endless Runner</strong>
+              <span>Live Play Mode</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engine Capabilities -->
     <section class="section section-divider">
       <div class="container">
-        <div class="section-head center">
-          <h2>Engineered for real phones.</h2>
-          <p>Designed from day one for low-to-mid Android hardware — fast startup, low memory footprint, and real local execution.</p>
+        <div class="section-head">
+          <h2>Everything packed into a minimal JS engine.</h2>
+          <p>Built for real-time WebGL2 3D games and interactive scenes on both desktop browsers and mid-range Android phones.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
-            <div class="card-icon ai">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <div class="card-icon p3d">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 22V12"/></svg>
             </div>
-            <h3>Real local tools</h3>
-            <p>Not a chat wrapper. PawnAI executes real Python, shell scripts, git, and document builders inside an embedded Linux prefix.</p>
+            <h3>CSG Booleans &amp; Parametric Meshes</h3>
+            <p>9 primitives, 19 parametric model generators, real-time <code class="inline-code">three-bvh-csg</code> subtract/add/intersect, mirror, subdivide, and array tools.</p>
           </div>
 
           <div class="card">
             <div class="card-icon p3d">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 22V12"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </div>
-            <h3>2.67 MB full 3D engine</h3>
-            <p>Three.js WebGL2 + Rapier WASM + CSG booleans packed cleanly inside a tiny Kotlin WebView shell that stays snappy on mid-range devices.</p>
+            <h3>Rapier 3D WASM Physics</h3>
+            <p>Interpolated 60 Hz rigid bodies, raycasts, trigger volumes, joints, and a ray-cast vehicle controller with upright locks and collision events.</p>
           </div>
 
           <div class="card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div class="card-icon p3d">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
-            <h3>Local-first ownership</h3>
-            <p>Your <code class="inline-code">.p3d</code> scenes, imported assets, and renders live right on your device storage under <code class="inline-code">/sdcard/Download/PawnAI</code>.</p>
+            <h3>83-Command JS API &amp; MCP</h3>
+            <p>Every UI tool has a structured JSON command and async JS <code class="inline-code">eval</code> endpoint — drive the entire engine via <code class="inline-code">p3d</code> CLI or AI agents over MCP.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon p3d">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <h3>Inspector, Hierarchy &amp; Canvas HUD</h3>
+            <p>Scrub X/Y/Y transforms, parent/child trees, Unity render modes (opaque/cutout/fade/transparent), Canvas HUD widgets, particles, and Web Audio.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon p3d">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>glTF, GLB, FBX, OBJ &amp; STL</h3>
+            <p>Full <code class="inline-code">GLTFLoader</code> and <code class="inline-code">FBXLoader</code> pipeline with automatic <code class="inline-code">meshoptimizer</code> triangle budgets, Sketchfab search, and Z-up STL export.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon ai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </div>
+            <h3>Android Companion &amp; PawnAI</h3>
+            <p>Run the exact same engine offline on Android (2.67 MB APK) paired with <strong>PawnAI</strong> for autonomous 3D game building over localhost MCP.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Bottom CTA -->
-    <section class="section section-tight">
+    <section class="section section-tight section-divider">
       <div class="container">
         <div class="cta-box">
-          <h2>Ready to build on Android?</h2>
-          <p>Grab both APKs from GitHub Releases and connect PawnAI to Pawn 3D in under two minutes.</p>
+          <h2>Try the live JavaScript engine right now.</h2>
+          <p>Spin up the WebGL2 3D editor straight in your browser, or grab the Android APKs (Pawn 3D + PawnAI) from GitHub Releases.</p>
           <div class="hero-actions" style="margin-top: 0;">
-            <a class="btn btn-primary" data-cfg="releases_url" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps/releases/latest">Get Latest APKs</a>
-            <a class="btn btn-ghost" href="docs/">Open Documentation</a>
+            <a class="btn btn-3d" href="demo/?home=0">Launch Live 3D Demo</a>
+            <a class="btn btn-primary" href="downloads/">Download Android APKs</a>
+            <a class="btn btn-ghost" href="docs/">Read JS Docs</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-cap" id="lightbox-cap"></div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-copy">&copy; 2026 PawnCode · PawnAI &amp; Pawn 3D for Android</div>
+      <div class="footer-copy">&copy; 2026 PawnCode · Pawn 3D JavaScript 3D Game Engine</div>
       <div class="footer-links">
-        <a href="pawnai/">PawnAI</a>
-        <a href="pawn3d/">Pawn 3D</a>
-        <a href="docs/">Docs</a>
-        <a data-cfg="github_url" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps" rel="noopener">GitHub</a>
-        <a data-cfg="releases_url" href="https://github.com/YOUR_GITHUB_USERNAME/pawn-apps/releases/latest" rel="noopener">Releases</a>
+        <a href="demo/?home=0">Live Demo</a>
+        <a href="downloads/">Downloads</a>
+        <a href="docs/">JS Docs</a>
+        <a data-cfg="github_url" href="https://github.com/moradgamer803-byte/pawncode" rel="noopener">GitHub</a>
+        <a data-cfg="releases_url" href="https://github.com/moradgamer803-byte/pawncode/releases/latest" rel="noopener">Releases</a>
       </div>
     </div>
   </footer>
